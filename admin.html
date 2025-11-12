@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTL-MAP - Administration</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Barre de navigation admin -->
+    <nav class="admin-nav">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h1>CTL-MAP <span>Admin</span></h1>
+            </div>
+            <div class="nav-user">
+                <span>Administrateur</span>
+                <button id="logout-btn" class="btn-logout">Déconnexion</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenu principal -->
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#dashboard" class="active" data-tab="dashboard"><i class="fas fa-tachometer-alt"></i> Tableau de bord</a></li>
+                <li><a href="#distributors" data-tab="distributors"><i class="fas fa-map-marker-alt"></i> Gestion des distributeurs</a></li>
+                <li><a href="#images" data-tab="images"><i class="fas fa-images"></i> Gestion des images</a></li>
+                <li><a href="#settings" data-tab="settings"><i class="fas fa-cog"></i> Paramètres du site</a></li>
+                <li><a href="#analytics" data-tab="analytics"><i class="fas fa-chart-bar"></i> Analytics</a></li>
+            </ul>
+        </aside>
+
+        <!-- Contenu des onglets -->
+        <main class="admin-content">
+            <!-- Tableau de bord -->
+            <section id="dashboard" class="tab-content active">
+                <h2>Tableau de bord</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total distributeurs</h3>
+                        <p id="total-distributors">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Utilisateurs aujourd'hui</h3>
+                        <p id="today-users">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Recherches aujourd'hui</h3>
+                        <p id="today-searches">0</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Distributeurs ajoutés ce mois</h3>
+                        <p id="month-distributors">0</p>
+                    </div>
+                </div>
+                <div class="recent-activity">
+                    <h3>Activité récente</h3>
+                    <ul id="recent-activity-list">
+                        <!-- Les activités récentes seront ajoutées ici dynamiquement -->
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Gestion des distributeurs -->
+            <section id="distributors" class="tab-content">
+                <h2>Gestion des distributeurs</h2>
+                <div class="distributor-controls">
+                    <button id="add-distributor-btn" class="btn-primary"><i class="fas fa-plus"></i> Ajouter un distributeur</button>
+                    <div class="search-admin">
+                        <input type="text" id="admin-search" placeholder="Rechercher un distributeur...">
+                    </div>
+                </div>
+                <div class="distributor-form-container" id="distributor-form-container" style="display: none;">
+                    <h3 id="form-title">Ajouter un distributeur</h3>
+                    <form id="distributor-form">
+                        <input type="hidden" id="distributor-id">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="distributor-name">Nom du distributeur</label>
+                                <input type="text" id="distributor-name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="distributor-type">Type</label>
+                                <select id="distributor-type" required>
+                                    <option value="food">Distributeur nourriture</option>
+                                    <option value="drink">Distributeur boissons</option>
+                                    <option value="ticket">Distributeur tickets</option>
+                                    <option value="other">Autre</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="distributor-lat">Latitude</label>
+                                <input type="number" step="any" id="distributor-lat" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="distributor-lng">Longitude</label>
+                                <input type="number" step="any" id="distributor-lng" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="distributor-address">Adresse</label>
+                            <input type="text" id="distributor-address" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="distributor-description">Description</label>
+                            <textarea id="distributor-description" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="distributor-images">Images (max 3)</label>
+                            <input type="file" id="distributor-images" multiple accept="image/*">
+                            <div id="image-preview" class="image-preview"></div>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary" id="save-distributor">Enregistrer</button>
+                            <button type="button" class="btn-secondary" id="cancel-distributor">Annuler</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="distributors-list">
+                    <h3>Liste des distributeurs</h3>
+                    <div id="distributors-table-container">
+                        <table id="distributors-table">
+                            <thead>
+                                <tr>
+                                    <th>Nom</th>
+                                    <th>Type</th>
+                                    <th>Adresse</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="distributors-table-body">
+                                <!-- Les distributeurs seront ajoutés ici dynamiquement -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Gestion des images -->
+            <section id="images" class="tab-content">
+                <h2>Gestion des images</h2>
+                <div class="images-controls">
+                    <button id="upload-images-btn" class="btn-primary"><i class="fas fa-upload"></i> Télécharger des images</button>
+                </div>
+                <div class="images-grid" id="images-grid">
+                    <!-- Les images seront affichées ici dynamiquement -->
+                </div>
+            </section>
+
+            <!-- Paramètres du site -->
+            <section id="settings" class="tab-content">
+                <h2>Paramètres du site</h2>
+                <form id="site-settings-form">
+                    <div class="form-group">
+                        <label for="site-title">Titre du site</label>
+                        <input type="text" id="site-title" value="CTL-MAP">
+                    </div>
+                    <div class="form-group">
+                        <label for="site-description">Description</label>
+                        <textarea id="site-description" rows="4">Localisation de distributeurs automatiques</textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-email">Email de contact</label>
+                        <input type="email" id="contact-email" value="contact@ctl-map.cm">
+                    </div>
+                    <div class="form-group">
+                        <label for="contact-phone">Téléphone de contact</label>
+                        <input type="text" id="contact-phone" value="+237 6XX XXX XXX">
+                    </div>
+                    <button type="submit" class="btn-primary">Enregistrer les paramètres</button>
+                </form>
+            </section>
+
+            <!-- Analytics -->
+            <section id="analytics" class="tab-content">
+                <h2>Analytics</h2>
+                <div class="analytics-charts">
+                    <div class="chart-container">
+                        <h3>Utilisation par jour de la semaine</h3>
+                        <canvas id="usage-chart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <h3>Types de distributeurs les plus recherchés</h3>
+                        <canvas id="type-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CTL-MAP - Localisez vos distributeurs à Douala</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Bouton d'accès admin caché -->
+    <div id="admin-access-btn" class="admin-access-btn">
+        <i class="fas fa-cog"></i>
+    </div>
+
+    <!-- Modal de connexion admin -->
+    <div id="admin-login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Connexion Administrateur</h2>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <label for="admin-username">Nom d'utilisateur:</label>
+                    <input type="text" id="admin-username" required>
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">Mot de passe:</label>
+                    <input type="password" id="admin-password" required>
+                </div>
+                <button type="submit" class="btn-login">Se connecter</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- En-tête -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <h1>CTL-MAP</h1>
+                <p>Localisation de distributeurs automatiques</p>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="active">Accueil</a></li>
+                    <li><a href="#about">À propos</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Section principale -->
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1>Trouvez un distributeur près de vous à Douala</h1>
+                <p>Localisez facilement plus de 1000 distributeurs automatiques avec différentes fonctionnalités</p>
+                <button id="locate-me" class="btn-primary">
+                    <i class="fas fa-location-arrow"></i> Me localiser
+                </button>
+            </div>
+        </section>
+
+        <section class="map-section">
+            <div class="container">
+                <div class="map-controls">
+                    <div class="search-box">
+                        <input type="text" id="search-input" placeholder="Rechercher un lieu...">
+                        <button id="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+                    <div class="filters">
+                        <select id="type-filter">
+                            <option value="all">Tous les types</option>
+                            <option value="food">Distributeur nourriture</option>
+                            <option value="drink">Distributeur boissons</option>
+                            <option value="ticket">Distributeur tickets</option>
+                            <option value="other">Autres</option>
+                        </select>
+                    </div>
+                </div>
+                <div id="map"></div>
+                <div class="distance-info">
+                    <p id="distance-text">Activez votre localisation pour voir les distributeurs les plus proches</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <div class="container">
+                <h2>À propos de CTL-MAP</h2>
+                <p>CTL-MAP est une plateforme innovante qui vous permet de localiser facilement tous les distributeurs automatiques dans la ville de Douala. Avec une précision millimétrique, notre système vous guide vers le distributeur le plus proche et estime la distance en fonction de votre position.</p>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <p>Pour toute question ou suggestion, n'hésitez pas à nous contacter.</p>
+                <div class="contact-info">
+                    <p><i class="fas fa-envelope"></i> contact@ctl-map.cm</p>
+                    <p><i class="fas fa-phone"></i> +237 6XX XXX XXX</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Pied de page -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2023 CTL-MAP. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>
